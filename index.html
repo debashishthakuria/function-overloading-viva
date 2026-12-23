@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Function Overloading - Viva Prep | Debashish Thakuria</title>
+<meta name="description" content="Viva questions and short spoken answers for the Class XII Computer Science project on function overloading in C++.">
+<style>
+:root{
+  --paper:#f7f4ee; --card:#ffffff; --ink:#191a1c; --ink-soft:#4a4d52; --ink-faint:#7a7e85;
+  --line:#e3ded4; --accent:#b03a1b; --accent-soft:#fbeee9; --code:#15171b; --code-ink:#e9e6df;
+  --green:#1f6b4a; --green-soft:#e8f2ec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16.5px; line-height:1.55; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:820px; margin:0 auto; padding:0 18px 64px}
+a{color:var(--accent)}
+
+/* ---------- header ---------- */
+header.hero{background:#15171b; color:#f4f1ea; padding:34px 18px 26px}
+.hero-inner{max-width:820px; margin:0 auto}
+.kicker{font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:#c9a227; font-weight:700}
+h1{font-size:30px; line-height:1.12; margin:10px 0 8px; letter-spacing:-.02em; font-weight:800}
+.sub{color:#b9b5ad; font-size:14.5px; margin:0}
+.sub b{color:#f4f1ea; font-weight:600}
+.herometa{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
+.pill{font-size:12px; padding:4px 10px; border:1px solid #3a3d43; border-radius:999px; color:#d6d2ca}
+
+/* ---------- sticky bar ---------- */
+.bar{position:sticky; top:0; z-index:40; background:rgba(247,244,238,.94); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line); padding:8px 0}
+.bar-inner{max-width:820px; margin:0 auto; padding:0 14px; display:flex; gap:10px; align-items:center}
+.bar a{font-size:13px; color:var(--ink-soft); text-decoration:none; padding:6px 2px; white-space:nowrap}
+.bar nav{display:flex; gap:14px; overflow-x:auto; scrollbar-width:none; flex:1}
+.bar nav::-webkit-scrollbar{display:none}
+.bar a:active{color:var(--accent)}
+.mode{border:1px solid var(--ink); background:transparent; color:var(--ink); font-size:12.5px; font-weight:700;
+  padding:7px 11px; border-radius:999px; cursor:pointer; white-space:nowrap}
+.mode[aria-pressed="true"]{background:var(--ink); color:#fff}
+
+/* ---------- sections ---------- */
+section{padding-top:34px; scroll-margin-top:56px}
+.secnum{font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); font-weight:800}
+h2{font-size:23px; line-height:1.2; margin:6px 0 4px; letter-spacing:-.015em; font-weight:800}
+.lede{color:var(--ink-soft); font-size:15px; margin:0 0 16px}
+h3{font-size:17px; margin:26px 0 10px; font-weight:750; letter-spacing:-.01em}
+p{margin:0 0 12px}
+
+/* ---------- cards ---------- */
+.card{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 16px 4px; margin:0 0 12px}
+.card.tight{padding-bottom:14px}
+.q{background:var(--card); border:1px solid var(--line); border-radius:12px; margin:0 0 10px; overflow:hidden}
+.q .qh{display:flex; gap:10px; padding:13px 14px 12px; align-items:baseline; cursor:pointer}
+.q .n{font-size:12px; font-weight:800; color:var(--accent); min-width:22px; letter-spacing:.02em; padding-top:2px}
+.q .t{font-size:15.5px; font-weight:700; line-height:1.35; flex:1; margin:0}
+.q .a{padding:0 14px 14px 46px; color:var(--ink-soft); font-size:15.5px; line-height:1.55}
+.q .a p{margin:0 0 8px}
+.q .a p:last-child{margin-bottom:0}
+.q .a b{color:var(--ink)}
+.q .a code{font-size:.92em}
+.tbl td code, table td code{overflow-wrap:anywhere; word-break:break-word}
+body.study .q .a{display:none}
+body.study .q.open .a{display:block}
+.q .qh:active{background:#fbf9f5}
+
+/* ---------- code ---------- */
+pre{background:var(--code); color:var(--code-ink); border-radius:10px; padding:13px 14px; overflow-x:auto;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace; font-size:13px; line-height:1.5; margin:0 0 12px}
+pre b{color:#ffd479; font-weight:600}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace; font-size:.9em;
+  background:#efece5; padding:1px 5px; border-radius:4px; color:#2a2c30}
+pre code{background:none; padding:0; color:inherit; font-size:1em}
+
+/* ---------- tables ---------- */
+table{width:100%; border-collapse:collapse; font-size:14.5px; margin:0 0 14px; background:var(--card)}
+th,td{text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top}
+th{font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint); font-weight:800; background:#fbf9f5}
+tr:last-child td{border-bottom:none}
+.tbl{border:1px solid var(--line); border-radius:12px; overflow:hidden}
+
+/* ---------- callouts ---------- */
+.note{background:var(--accent-soft); border-left:3px solid var(--accent); border-radius:0 10px 10px 0; padding:12px 14px; margin:0 0 14px; font-size:15px}
+.note b{color:var(--accent)}
+.good{background:var(--green-soft); border-left:3px solid var(--green); border-radius:0 10px 10px 0; padding:12px 14px; margin:0 0 14px; font-size:15px}
+.good b{color:var(--green)}
+ul,ol{margin:0 0 14px; padding-left:20px}
+li{margin:0 0 7px}
+li:last-child{margin-bottom:0}
+.lead-in{font-weight:700; color:var(--ink)}
+
+/* program blocks in report section */
+.prog{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin:0 0 14px}
+.prog .tag{display:inline-block; font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:800;
+  color:#fff; background:var(--ink); border-radius:6px; padding:3px 8px; margin-bottom:10px}
+.prog h4{margin:0 0 4px; font-size:17px}
+.prog .aim{color:var(--ink-soft); font-size:14.5px; margin:0 0 12px}
+.prog .qa{padding:11px 0 0; border-top:1px dashed var(--line); margin-top:12px}
+.prog .qa:first-of-type{border-top:1px solid var(--line); margin-top:14px}
+.prog .qa .qq{font-weight:700; font-size:15px; margin:0 0 5px}
+.prog .qa .aa{color:var(--ink-soft); font-size:15px; margin:0}
+
+footer{margin-top:40px; padding-top:18px; border-top:1px solid var(--line); color:var(--ink-faint); font-size:13px}
+.toc{display:grid; gap:8px; margin:0 0 6px}
+.toc a{display:flex; gap:10px; align-items:baseline; text-decoration:none; color:var(--ink); background:var(--card);
+  border:1px solid var(--line); border-radius:10px; padding:11px 13px; font-size:15px; font-weight:600}
+.toc a span{font-size:12px; color:var(--accent); font-weight:800; min-width:18px}
+
+@media(min-width:700px){
+  body{font-size:17px}
+  h1{font-size:40px}
+  h2{font-size:27px}
+  .wrap{padding:0 24px 80px}
+  .hero-inner{padding:0 24px}
+  header.hero{padding:52px 24px 40px}
+  .toc{grid-template-columns:1fr 1fr}
+}
+
+/* ---------- print: A4 ---------- */
+@page{size:A4; margin:14mm 13mm 14mm 13mm}
+@media print{
+  body{background:#fff; font-size:10.5pt; line-height:1.42; color:#000}
+  .bar,header.hero .herometa{display:none}
+  header.hero{background:#fff; color:#000; padding:0 0 6mm; border-bottom:2px solid #000}
+  .kicker{color:#000}
+  h1{font-size:20pt; margin:2mm 0 1mm}
+  .sub{color:#333; font-size:9.5pt}
+  .sub b{color:#000}
+  .pill{display:none}
+  .wrap{max-width:none; padding:0}
+  section{padding-top:0; page-break-before:always}
+  section#recap{padding-top:6mm; page-break-before:auto}
+  h2{font-size:14pt; page-break-after:avoid}
+  h3{font-size:11.5pt; page-break-after:avoid}
+  .secnum{font-size:8pt; page-break-after:avoid; break-after:avoid}
+  .lede{font-size:9.5pt}
+  .card,.q,.tbl,pre,table{page-break-inside:avoid}
+  .prog{page-break-inside:auto; margin-bottom:4mm}
+  .prog .qa,.prog .aim,.prog pre{page-break-inside:avoid}
+  .q .a{display:block !important}
+  body.study .q .a{display:block !important}
+  pre{font-size:8pt; background:#f2f2f2; color:#000; border:1px solid #ccc; padding:2.5mm 3mm}
+  pre b{color:#000; font-weight:700}
+  code{background:#eee; color:#000}
+  .q{border:1px solid #ddd; border-radius:3mm; margin-bottom:2mm}
+  .q .qh{padding:2.5mm 3mm 1mm}
+  .q .a{padding:0 3mm 2.5mm 12mm; font-size:10pt}
+  .note,.good{border-radius:0 2mm 2mm 0; padding:2.5mm 3mm}
+  .toc{display:grid; grid-template-columns:1fr 1fr; gap:1.5mm; margin-top:9mm}
+  .toc a{border:1px solid #ddd; border-radius:2mm; padding:2mm 2.5mm; font-size:9.5pt; page-break-inside:avoid}
+  footer{font-size:8pt; margin-top:6mm}
+  table{font-size:9pt}
+  th{font-size:7.5pt; background:#f4f4f4}
+  th,td{padding:1.5mm 2mm}
+  a{color:#000; text-decoration:none}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="kicker">Computer Science &middot; Practical Viva</div>
+    <h1>Function Overloading</h1>
+    <p class="sub">Everything the examiner can ask on <b>Project No. 6</b> &mdash; short enough to say out loud. Built from the report you actually submitted.</p>
+    <div class="herometa">
+      <span class="pill">Roll No. 3</span>
+      <span class="pill">HS 2nd Year &middot; Science</span>
+      <span class="pill">Pandu College</span>
+      <span class="pill">Turbo C++ 3.0</span>
+    </div>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="bar-inner">
+    <nav>
+      <a href="#recap">Recap</a>
+      <a href="#concept">Concept</a>
+      <a href="#quick">Questions</a>
+      <a href="#traps">Traps</a>
+      <a href="#report">Your programs</a>
+      <a href="#turbo">Turbo C++</a>
+      <a href="#stuck">If stuck</a>
+    </nav>
+    <button class="mode" id="modeBtn" aria-pressed="false">Hide answers</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+<section id="recap">
+  <div class="secnum">Start here</div>
+  <h2>The 60-second version</h2>
+  <p class="lede">If you read nothing else before you walk in, read this. Say it once out loud.</p>
+
+  <div class="card">
+    <p><span class="lead-in">Definition to say out loud:</span> &ldquo;Function overloading means two or more functions in the same scope have the <b>same name</b> but a <b>different parameter list</b>. The compiler decides which one runs by matching the arguments written in the call. Because that decision is made at compile time, it is compile-time polymorphism.&rdquo;</p>
+  </div>
+
+  <div class="card">
+    <p><span class="lead-in">The one line that answers half the questions:</span> same name, different parameters &mdash; <b>number, type or order</b> of the parameters. The return type does not count.</p>
+  </div>
+
+  <div class="card tight">
+    <p><span class="lead-in">Five facts to have on the tip of your tongue:</span></p>
+    <ol>
+      <li><b>Signature</b> = function name + types of its parameters (order included). Return type is not part of it.</li>
+      <li>Two functions can differ by <b>number</b>, <b>type</b> or <b>order</b> of parameters &mdash; nothing else.</li>
+      <li>Return type alone <b>cannot</b> overload; the compiler reports a redefinition.</li>
+      <li>Overloading is <b>compile-time</b> (static, early binding); overriding with virtual functions is <b>run-time</b>.</li>
+      <li>If two versions fit a call equally well the call is <b>ambiguous</b> &mdash; a compile <b>error</b>, not a warning.</li>
+    </ol>
+  </div>
+
+  <div class="toc">
+    <a href="#concept"><span>1</span> The concept, properly</a>
+    <a href="#quick"><span>2</span> 26 questions they ask</a>
+    <a href="#traps"><span>3</span> The ones that trip students</a>
+    <a href="#report"><span>4</span> Your six programs</a>
+    <a href="#turbo"><span>5</span> Turbo C++ answers</a>
+    <a href="#stuck"><span>6</span> If you don&rsquo;t know</a>
+  </div>
+</section>
+
+<section id="concept">
+  <div class="secnum">Section 1</div>
+  <h2>The concept, properly</h2>
+  <p class="lede">Four minutes of reading. This is the part that lets you answer a question you did not prepare for.</p>
+
+  <h3>What overloading actually is</h3>
+  <p>Normally the name is how the compiler tells one function from another. Overloading relaxes that: the name <em>plus</em> the parameter list identifies the function. That pair is the <b>signature</b>.</p>
+<pre>void print(int a);      <b>// integer version</b>
+void print(float a);    <b>// decimal version</b>
+void print(char a);     <b>// character version</b></pre>
+  <p>All three are <code>print</code>. <code>print(25)</code> goes to the first, <code>print('A')</code> to the third. The programmer writes one name; the compiler does the sorting. The group of functions sharing a name is a <b>set of overloaded functions</b>, and each one is an <b>overload</b>.</p>
+
+  <h3>The three ways two functions can differ</h3>
+  <div class="tbl">
+  <table>
+    <tr><th>Way</th><th>Declarations</th><th>Calls</th></tr>
+    <tr><td><b>Number</b> of parameters</td><td><code>float area(float side);</code><br><code>float area(float l, float b);</code></td><td><code>area(5.0)</code><br><code>area(5.0, 3.0)</code></td></tr>
+    <tr><td><b>Type</b> of parameters</td><td><code>int add(int a, int b);</code><br><code>float add(float a, float b);</code></td><td><code>add(10, 20)</code><br><code>add(2.5f, 4.5f)</code></td></tr>
+    <tr><td><b>Order</b> of parameters</td><td><code>void show(int a, char b);</code><br><code>void show(char a, int b);</code></td><td><code>show(10, 'A')</code><br><code>show('B', 20)</code></td></tr>
+  </table>
+  </div>
+  <p>These are exactly the three programs in your report, one section each.</p>
+
+  <h3>What is <em>not</em> a difference</h3>
+  <ul>
+    <li><b>Return type.</b> <code>int getValue();</code> and <code>float getValue();</code> is an error, not an overload (your Section 8).</li>
+    <li><b>Parameter names.</b> <code>void f(int a)</code> and <code>void f(int b)</code> are the same function written twice.</li>
+    <li><b>Default values.</b> A default argument gives a function a second way of being called, but it does not create a new overload &mdash; it only creates ambiguity (your Sections 9 and 10).</li>
+    <li><b>Top-level <code>const</code> on a parameter.</b> <code>void f(int a)</code> and <code>void f(const int a)</code> are the same function.</li>
+  </ul>
+
+  <h3>Why return type alone cannot overload</h3>
+  <p>The compiler identifies a function from the <b>arguments written in the call</b>. The return type is not written at the call site at all, and a call may legally throw the result away: <code>getValue();</code> on its own is a valid statement. At that point nothing is left to tell the two versions apart, so the compiler refuses the second declaration instead of guessing.</p>
+
+  <h3>Compile-time vs run-time polymorphism</h3>
+  <div class="tbl">
+  <table>
+    <tr><th></th><th>Compile-time (what you did)</th><th>Run-time</th></tr>
+    <tr><td>Also called</td><td>Static binding, early binding</td><td>Dynamic binding, late binding</td></tr>
+    <tr><td>How it is achieved</td><td>Function overloading, operator overloading, templates</td><td><code>virtual</code> functions with inheritance, through a base-class pointer or reference</td></tr>
+    <tr><td>When decided</td><td>By the compiler, before the program runs</td><td>While the program runs</td></tr>
+    <tr><td>Cost at run time</td><td>None &mdash; every call already points to one function</td><td>One lookup through the object&rsquo;s virtual table</td></tr>
+  </table>
+  </div>
+
+  <h3>How the compiler resolves a call</h3>
+  <p>It collects every function with that name, ranks each candidate by how well its parameters fit the arguments, and takes the best. The order of preference is fixed:</p>
+  <div class="tbl">
+  <table>
+    <tr><th>Step</th><th>What it tries</th><th>Example</th></tr>
+    <tr><td>1. Exact match</td><td>Argument types are exactly the parameter types</td><td><code>add(10, 20)</code> &rarr; <code>add(int, int)</code></td></tr>
+    <tr><td>2. Promotion</td><td>A small type is widened: <code>char</code>&rarr;<code>int</code>, <code>short</code>&rarr;<code>int</code>, <code>float</code>&rarr;<code>double</code></td><td><code>f('A')</code> &rarr; <code>f(int)</code></td></tr>
+    <tr><td>3. Standard conversion</td><td>A value is converted to a related type: <code>int</code>&rarr;<code>float</code>, <code>double</code>&rarr;<code>int</code></td><td><code>f(5)</code> &rarr; <code>f(float)</code></td></tr>
+    <tr><td>4. No clear winner</td><td>Two candidates fit equally well</td><td>ambiguous &rarr; compile error</td></tr>
+  </table>
+  </div>
+  <p>A promotion always beats a conversion, and an exact match always beats both. If two candidates are at the same step, the call is ambiguous and the program is not built at all.</p>
+
+  <h3>What the compiler does underneath: name mangling</h3>
+  <p>The two functions must still be two different things to the linker. So the compiler encodes the parameter types into the internal symbol name. Your Program 2 compiles to symbols like these (checked on the actual object file):</p>
+<pre>_Z3addii    <b>// add(int, int)</b>
+_Z3addff    <b>// add(float, float)</b>
+_Z4showic   <b>// show(int, char)</b>
+_Z4showci   <b>// show(char, int)</b></pre>
+  <p>This is called <b>name mangling</b>, and it is the real reason C cannot overload: C does not mangle names, so <code>add</code> can exist only once.</p>
+</section>
+
+<section id="quick">
+  <div class="secnum">Section 2</div>
+  <h2>The 26 questions they actually ask</h2>
+  <p class="lede">Two or three sentences each &mdash; that is the length to say out loud. Tap &ldquo;Hide answers&rdquo; at the top to test yourself: read the question, say your answer, then tap the card.</p>
+
+  <div class="q"><div class="qh"><span class="n">1</span><p class="t">What is function overloading?</p></div>
+  <div class="a"><p>Two or more functions in the same scope with the <b>same name</b> but a <b>different parameter list</b>. The compiler chooses which one to run by matching the arguments in the call. Because that choice is made at compile time, it is compile-time polymorphism.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">2</span><p class="t">What is the signature of a function?</p></div>
+  <div class="a"><p>The function&rsquo;s name together with the <b>types of its parameters, in order</b>. The return type is not part of the signature. Overloading is legal exactly when the signatures differ.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">3</span><p class="t">In how many ways can two functions be overloaded?</p></div>
+  <div class="a"><p>Three: by the <b>number</b> of parameters, by their <b>types</b>, or by their <b>order</b>. My report has one program for each.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">4</span><p class="t">Why can&rsquo;t two functions differ only in their return type?</p></div>
+  <div class="a"><p>Because the return type is not written at the call site. <code>getValue();</code> on its own is a valid statement even when the value is thrown away, so at that point the compiler has nothing to tell the two apart. It reports the second declaration as a redefinition instead of choosing.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">5</span><p class="t">What does the compiler say when you try it?</p></div>
+  <div class="a"><p>Something like <code>ambiguating new declaration of 'float getValue()'</code> with a note about the old declaration <code>int getValue()</code>. The word &ldquo;ambiguating&rdquo; means the second declaration leaves the compiler unable to separate the two. Turbo C++ words it as a redefinition.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">6</span><p class="t">Is overloading compile-time or run-time polymorphism?</p></div>
+  <div class="a"><p>Compile-time. The decision is taken by the compiler before the program runs, which is why it is also called <b>static binding</b> or <b>early binding</b>. The call already points at one function in the machine code.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">7</span><p class="t">What is polymorphism, and what are its two kinds in C++?</p></div>
+  <div class="a"><p>Polymorphism means &ldquo;many forms&rdquo; &mdash; one name behaving differently in different situations. C++ has compile-time polymorphism (function and operator overloading, templates) and run-time polymorphism (<code>virtual</code> functions with inheritance). Overloading is the first kind.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">8</span><p class="t">How does the compiler pick between overloads?</p></div>
+  <div class="a"><p>It collects every function with that name and ranks them: <b>exact match</b> first, then <b>promotion</b> (<code>char</code>&rarr;<code>int</code>, <code>float</code>&rarr;<code>double</code>), then <b>standard conversion</b> (<code>int</code>&rarr;<code>float</code>). The best fit wins; if two fit equally well, the call is ambiguous.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">9</span><p class="t">What is an ambiguous call?</p></div>
+  <div class="a"><p>A call that matches two overloads equally well, so the compiler cannot prefer either. It is a <b>compile error</b>, not a warning &mdash; the program is not built until the doubt is removed. That is deliberate: C++ stops and asks rather than guessing the wrong function.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">10</span><p class="t">Do the parameter names matter?</p></div>
+  <div class="a"><p>No. <code>void f(int a)</code> and <code>void f(int b)</code> are the same function written twice, and the compiler reports a redefinition. Only the types and their order matter.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">11</span><p class="t">Can default arguments create a new overload?</p></div>
+  <div class="a"><p>No. A default argument only gives an existing function a second way of being called. If that second way clashes with another overload, the call becomes ambiguous &mdash; which is exactly what my Programs 5 and 6 show.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">12</span><p class="t">Can <code>main()</code> be overloaded?</p></div>
+  <div class="a"><p>No. <code>main</code> is the entry point of the program and there can be only one. Writing two &mdash; say <code>int main()</code> and <code>int main(int argc, char *argv[])</code> &mdash; gives a conflicting-declaration error.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">13</span><p class="t">Can constructors be overloaded? Can destructors?</p></div>
+  <div class="a"><p>Constructors yes &mdash; that is how one class is created in several ways, and it is one of the commonest uses of overloading. Destructors no: a destructor takes no parameters and a class has exactly one, so there is nothing to overload.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">14</span><p class="t">Can operators be overloaded? Give an example.</p></div>
+  <div class="a"><p>Yes. An operator is just a function with a special name, so it can be overloaded the same way:</p>
+<pre>Point operator+(Point a, Point b)   <b>// a + b for a class</b>
+{ Point r; r.x = a.x + b.x; return r; }</pre>
+  <p>At least one operand must be a class or enum type, so you cannot redefine <code>+</code> for two plain <code>int</code>s.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">15</span><p class="t">Which operators cannot be overloaded?</p></div>
+  <div class="a"><p>Five that are always asked: <code>::</code> (scope resolution), <code>.</code> (member access), <code>.*</code> (pointer to member), <code>?:</code> (conditional), and <code>sizeof</code>. You also cannot invent a new operator such as <code>**</code>.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">16</span><p class="t">Which operators must be overloaded as member functions?</p></div>
+  <div class="a"><p><code>=</code>, <code>[]</code>, <code>()</code> and <code>-&gt;</code>. They have to be members because the language requires the left-hand operand to be the object itself. Others, like <code>+</code>, can be members or free functions.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">17</span><p class="t">What rules must an overloaded operator obey?</p></div>
+  <div class="a"><p>It must keep the same number of operands, and the same precedence and associativity &mdash; you are only giving an existing operator a meaning for a new type. At least one operand must be a user-defined type, and no new operators can be created.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">18</span><p class="t">Overloading vs overriding &mdash; the one line?</p></div>
+  <div class="a"><p>In <b>overloading</b> the parameter list changes and the compiler picks the function. In <b>overriding</b> the parameter list stays exactly the same, the function is redefined in a derived class, and the choice is made at run time through a <code>virtual</code> function. There is a full comparison table in my report, Section 11.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">19</span><p class="t">Does overloading make the program slower?</p></div>
+  <div class="a"><p>No. Everything is settled while compiling, so an overloaded call costs exactly what an ordinary call costs. Nothing is looked up at run time.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">20</span><p class="t">What are the advantages?</p></div>
+  <div class="a"><p>Readability &mdash; one name for one idea, instead of <code>areaSquare</code>, <code>areaRectangle</code>, <code>areaCircle</code>. Less to remember, no loss of speed, and a new version can be added later without touching any existing call.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">21</span><p class="t">Is function overloading possible in C?</p></div>
+  <div class="a"><p>No. C does not mangle function names, so a name can exist only once in a program. C programmers write <code>print_int</code> and <code>print_float</code>; C++ lets both keep the natural name.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">22</span><p class="t">Overloading vs a function template?</p></div>
+  <div class="a"><p>Overloading means writing a <b>separate body</b> for each version. A template means writing <b>one body</b> and letting the compiler produce a version for each type it is used with. Overloading gives more control; a template saves repetition.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">23</span><p class="t">What if you pass a type that no version accepts?</p></div>
+  <div class="a"><p>The compiler tries the promotions and conversions first; if none of them produces a usable match, it reports an error such as &ldquo;no matching function&rdquo; (Turbo C++ says &ldquo;could not find a match&rdquo;). The program is not built, which is the type safety overloading gives you.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">24</span><p class="t">Can two functions differ only by <code>const</code> on a parameter?</p></div>
+  <div class="a"><p>Not for an ordinary parameter: <code>void f(int a)</code> and <code>void f(const int a)</code> are the same function, because the top-level <code>const</code> is ignored in the signature. With a reference it does count: <code>f(int&amp;)</code> and <code>f(const int&amp;)</code> are two different, legal overloads.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">25</span><p class="t">Can a member function be overloaded on <code>const</code> itself?</p></div>
+  <div class="a"><p>Yes. <code>int get()</code> and <code>int get() const</code> in the same class are two different overloads: a non-const object picks the first, a const object picks the second. The trailing <code>const</code> qualifies the object the function works on, so the signatures really are different.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">26</span><p class="t">Why must the declarations come before the call?</p></div>
+  <div class="a"><p>Because the compiler can only choose from the overloads it has already seen when it reaches the call. If one version is declared later, it is not a candidate, and the call may bind to the wrong function or fail to compile. That is why prototypes are written at the top.</p></div></div>
+</section>
+
+<section id="traps">
+  <div class="secnum">Section 3</div>
+  <h2>The questions that trip students</h2>
+  <p class="lede">Every answer below was checked by compiling the snippet. Read the code, decide the answer yourself first, then tap.</p>
+
+  <div class="q"><div class="qh"><span class="n">T1</span><p class="t"><code>void f(int);</code> and <code>void f(float);</code> &mdash; what does <code>f(2.5)</code> do?</p></div>
+  <div class="a"><p>It is <b>ambiguous</b>: <code>2.5</code> is a <code>double</code>, and <code>double</code>&rarr;<code>int</code> and <code>double</code>&rarr;<code>float</code> are both ordinary conversions, neither better than the other. Write <code>f(2.5f)</code> to make it a float and get an exact match.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">T2</span><p class="t"><code>void f(int);</code> and <code>void f(double);</code> &mdash; what does <code>f(1.5f)</code> do?</p></div>
+  <div class="a"><p>It calls <code>f(double)</code>. <code>float</code>&rarr;<code>double</code> is a <b>promotion</b>, while <code>float</code>&rarr;<code>int</code> is only a <b>conversion</b>, and a promotion always wins. This is the single most useful thing to remember about resolution.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">T3</span><p class="t"><code>void f(int);</code> and <code>void f(long);</code> &mdash; what does a <code>short</code> argument do?</p></div>
+  <div class="a"><p>It calls <code>f(int)</code>, because <code>short</code>&rarr;<code>int</code> is the integral promotion. But the same pair with an <code>unsigned int</code> argument is <b>ambiguous</b> &mdash; both are plain conversions of equal rank.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">T4</span><p class="t"><code>void f(int);</code> and <code>void f(char);</code> &mdash; what does a <code>short</code> argument do?</p></div>
+  <div class="a"><p>It calls <code>f(int)</code>. <code>short</code>&rarr;<code>int</code> is a promotion, <code>short</code>&rarr;<code>char</code> is a narrowing conversion, and the promotion wins.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">T5</span><p class="t">Why is <code>display(5)</code> ambiguous in Program 5?</p></div>
+  <div class="a"><p><code>display(int)</code> matches it exactly, and <code>display(int, int = 10)</code> also matches because the default value fills the second parameter. Two exact fits, no reason to prefer either, so the compiler stops. Remove the <code>= 10</code> and each call has exactly one meaning &mdash; that is Program 6.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">T6</span><p class="t"><code>void f(int);</code> and <code>void f(int&amp;);</code> &mdash; what does <code>f(x)</code> do, with <code>x</code> an <code>int</code>?</p></div>
+  <div class="a"><p>It is <b>ambiguous</b>. For a named variable both a copy and a reference binding are exact matches, so neither is better. It compiles only if you call it with something that cannot be bound to a reference, such as a literal.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">T7</span><p class="t"><code>void f(int a);</code> and <code>void f(const int a);</code> &mdash; is that overloading?</p></div>
+  <div class="a"><p>No, it is a <b>redefinition</b>. The top-level <code>const</code> on a by-value parameter is ignored when the signature is formed, so both are the same function.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">T8</span><p class="t"><code>void g(int&amp;);</code> and <code>void g(const int&amp;);</code> &mdash; is that overloading?</p></div>
+  <div class="a"><p>Yes, and it is legal. A plain <code>int</code> variable picks <code>g(int&amp;)</code>; a <code>const int</code>, or a literal, picks <code>g(const int&amp;)</code>. Here the <code>const</code> is not top-level &mdash; it is part of the referenced type.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">T9</span><p class="t"><code>void f(float);</code> and <code>void f(double);</code> &mdash; what does <code>f(1)</code> do?</p></div>
+  <div class="a"><p>It is <b>ambiguous</b>. <code>int</code>&rarr;<code>float</code> and <code>int</code>&rarr;<code>double</code> are both conversions of the same rank. Pass <code>1.0f</code> or <code>1.0</code> if you want a particular version.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">T10</span><p class="t">In Program 3, why does <code>show('B', 20)</code> not use the first function?</p></div>
+  <div class="a"><p>Because <code>'B'</code> could be promoted to <code>int</code> and match <code>show(int, char)</code>, but <code>show(char, int)</code> is an <b>exact match</b>, and an exact match always beats a promoted one. The compiler only starts promoting when nothing matches exactly.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">T11</span><p class="t">Is an ambiguous call a warning you can ignore?</p></div>
+  <div class="a"><p>No. It is an error: no object file is produced at all. An ambiguity is not something the compiler works around &mdash; it refuses to guess, because guessing could silently call the wrong function.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">T12</span><p class="t">Two functions differ only in return type &mdash; what happens?</p></div>
+  <div class="a"><p>The second is rejected as an ambiguating re-declaration (Turbo C++ calls it a redefinition). The only fix is to change the parameter list or give the functions different names &mdash; there is no syntax that makes return type count.</p></div></div>
+</section>
+
+<section id="report">
+  <div class="secnum">Section 4</div>
+  <h2>Your own report, program by program</h2>
+  <p class="lede">A teacher with your report open asks about what is on the page in front of him. These are the questions each program invites.</p>
+
+  <div class="prog">
+    <span class="tag">Program 1</span>
+    <h4>Overloading by number of parameters</h4>
+    <p class="aim">Two functions named <code>area</code>: one float for a square, two floats for a rectangle.</p>
+<pre>float area(float side)                  <b>// square</b>
+{ return side * side; }
+
+float area(float length, float breadth) <b>// rectangle</b>
+{ return length * breadth; }
+
+area(side)            <b>// 25</b>
+area(length, breadth) <b>// 15</b></pre>
+    <div class="qa"><p class="qq">How does the compiler know which <code>area</code> to call?</p>
+    <p class="aa">By the number of arguments. <code>area(side)</code> carries one argument, so it binds to the one-parameter version; <code>area(length, breadth)</code> carries two, so it binds to the two-parameter version. Nothing else about the call is used.</p></div>
+    <div class="qa"><p class="qq">What if the second function also took a single <code>float</code>?</p>
+    <p class="aa">The program would not compile: the two parameter lists would be identical, so the second definition would be reported as a redefinition. The number of parameters is what makes this pair legal.</p></div>
+    <div class="qa"><p class="qq">What happens in the call <code>area(5)</code>?</p>
+    <p class="aa"><code>5</code> is an <code>int</code> and the parameter is <code>float</code>, so it is converted, and only one version accepts one argument, so the square is computed. With two versions taking one argument that same conversion could have made the call ambiguous.</p></div>
+  </div>
+
+  <div class="prog">
+    <span class="tag">Program 2</span>
+    <h4>Overloading by type of parameters</h4>
+    <p class="aim">Both <code>add</code> functions take two parameters; the types differ.</p>
+<pre>int   add(int a, int b)     { return a + b; }
+float add(float a, float b) { return a + b; }
+
+add(x, y)   <b>// 30</b>
+add(p, q)   <b>// 7</b></pre>
+    <div class="qa"><p class="qq">Both take two parameters &mdash; so what decides the call?</p>
+    <p class="aa">The types of the arguments. Two <code>int</code> variables match <code>add(int, int)</code> exactly; two <code>float</code> variables match <code>add(float, float)</code> exactly. Each call has one exact match, so there is no ambiguity.</p></div>
+    <div class="qa"><p class="qq">Why did you keep 2.5 and 4.5 in <code>float</code> variables instead of writing <code>add(2.5, 4.5)</code>?</p>
+    <p class="aa">Because a literal like <code>2.5</code> is a <code>double</code>. <code>double</code>&rarr;<code>int</code> and <code>double</code>&rarr;<code>float</code> are both conversions of equal rank, so that call is ambiguous and the program would not compile. The float variables make the argument types exactly match.</p></div>
+    <div class="qa"><p class="qq">The return types differ too. Is that what makes the overloading legal?</p>
+    <p class="aa">No. The parameter types make it legal; the return types are irrelevant and could both have been <code>float</code>. If the parameters had been the same and only the return types different, the program would have been rejected.</p></div>
+  </div>
+
+  <div class="prog">
+    <span class="tag">Program 3</span>
+    <h4>Overloading by sequence of parameters</h4>
+    <p class="aim">Same two types, <code>int</code> and <code>char</code>, written in the opposite order.</p>
+<pre>void show(int number, char letter);
+void show(char letter, int number);
+
+show(10, 'A');   <b>// show(int, char)</b>
+show('B', 20);   <b>// show(char, int)</b></pre>
+    <div class="qa"><p class="qq">The number and the set of types are the same. What is different?</p>
+    <p class="aa">Only the order. That is enough to make two different signatures, because the signature includes the parameter types in sequence. <code>(int, char)</code> and <code>(char, int)</code> are different lists.</p></div>
+    <div class="qa"><p class="qq">In <code>show('B', 20)</code>, couldn&rsquo;t the compiler promote <code>'B'</code> to <code>int</code> and use the first function?</p>
+    <p class="aa">It could, but it does not, because <code>show(char, int)</code> is an exact match and an exact match always beats a promoted one. The compiler only starts promoting when nothing matches exactly.</p></div>
+    <div class="qa"><p class="qq">Which of the three types is most likely to cause an ambiguity?</p>
+    <p class="aa">This one. With mixed arguments, such as an <code>int</code> and a <code>long</code>, both functions may be reachable only through conversions, and then the call is ambiguous. The other two types usually give one exact match.</p></div>
+  </div>
+
+  <div class="prog">
+    <span class="tag">Program 4</span>
+    <h4>Why return type alone cannot overload</h4>
+    <p class="aim">The second <code>getValue</code> is commented out in the submitted program, with the error shown instead.</p>
+<pre>int getValue() { return 10; }     <b>// fine</b>
+
+float getValue() { return 10.5; } <b>// NOT allowed</b>
+<b>// error: ambiguating new declaration of 'float getValue()'</b>
+<b>// note:  old declaration 'int getValue()'</b></pre>
+    <div class="qa"><p class="qq">Why is the second function rejected?</p>
+    <p class="aa">Because the two parameter lists are both empty, so the signatures are identical. The return type is not part of the signature, so the compiler sees one function defined twice and reports the second declaration as ambiguating.</p></div>
+    <div class="qa"><p class="qq">What does &ldquo;ambiguating&rdquo; mean?</p>
+    <p class="aa">That the second declaration leaves the compiler unable to tell the two functions apart. It is the same idea as an ambiguous call, only at declaration time rather than at call time.</p></div>
+    <div class="qa"><p class="qq">How would you fix it?</p>
+    <p class="aa">Change the parameter list &mdash; for example <code>getValue(int)</code> &mdash; or simply give the two functions different names. There is no way to make the return type do the work.</p></div>
+  </div>
+
+  <div class="prog">
+    <span class="tag">Program 5</span>
+    <h4>A default argument makes a call ambiguous</h4>
+<pre>void display(int a);
+void display(int a, int b = 10);
+
+display(5, 20);   <b>// fine</b>
+display(5);       <b>// ERROR: ambiguous</b>
+<b>// error: call of overloaded 'display(int)' is ambiguous</b></pre>
+    <div class="qa"><p class="qq">Why is <code>display(5)</code> ambiguous?</p>
+    <p class="aa">It matches <code>display(int)</code> exactly, and it also matches <code>display(int, int = 10)</code> exactly, because the default supplies the missing second argument. Two exact matches and no tie-breaker, so the compiler refuses.</p></div>
+    <div class="qa"><p class="qq">Which call still works, and why?</p>
+    <p class="aa"><code>display(5, 20)</code>. Only the second function can take two arguments, so that call has exactly one candidate. An ambiguity only exists for the calls that both versions can accept.</p></div>
+    <div class="qa"><p class="qq">What is the general rule you learned from this?</p>
+    <p class="aa">Do not give a default value that makes one version callable with the same number of arguments as another version. Default arguments and overloading are both convenient, but together they can make a call undecidable.</p></div>
+  </div>
+
+  <div class="prog">
+    <span class="tag">Program 6</span>
+    <h4>Removing the ambiguity</h4>
+<pre>void display(int a);
+void display(int a, int b);   <b>// default removed</b>
+
+display(5);       <b>// display(int) called : 5</b>
+display(5, 20);   <b>// display(int, int) called : 5, 20</b></pre>
+    <div class="qa"><p class="qq">What exactly did you change, and why did that fix it?</p>
+    <p class="aa">I removed <code>= 10</code> from the second function, so it now needs two arguments. <code>display(5)</code> then has only one possible meaning and <code>display(5, 20)</code> only one, and nothing else in the program changed.</p></div>
+    <div class="qa"><p class="qq">Could you have fixed it another way?</p>
+    <p class="aa">Yes &mdash; by giving the two functions different names, or by making the parameter lists differ in type instead of by a default. Any fix works as long as every call has exactly one best match.</p></div>
+  </div>
+
+  <div class="prog">
+    <span class="tag">The report itself</span>
+    <h4>Questions about the project as a whole</h4>
+    <div class="qa"><p class="qq">Why did you choose this topic?</p>
+    <p class="aa">It was Project No. 6 on the allotment sheet, and it is the first place in the syllabus where one name is allowed to mean several things &mdash; the beginning of polymorphism. It also let me write six short programs instead of one long one.</p></div>
+    <div class="qa"><p class="qq">What was the hardest part?</p>
+    <p class="aa">The default-argument case. Until I wrote Program 5 I thought a default value created a new overload; seeing the compiler reject <code>display(5)</code> showed that it only creates a second way of calling the same function, and that can clash.</p></div>
+    <div class="qa"><p class="qq">Did you run these programs yourself?</p>
+    <p class="aa">The programs are written in Turbo C++ 3.0 style, and I compiled and ran the same source to get the outputs printed in the report &mdash; the note at the end of the report says how. They are meant to be typed into the lab&rsquo;s Turbo C++ and run there.</p></div>
+    <div class="qa"><p class="qq">Which program taught you the most?</p>
+    <p class="aa">Program 3. Two functions with the same number of parameters and the same two types, different only in order, is the least obvious way to overload &mdash; and it is the one that shows why the signature has to include the order.</p></div>
+  </div>
+</section>
+
+<section id="turbo">
+  <div class="secnum">Section 5</div>
+  <h2>Turbo C++ specifics</h2>
+  <p class="lede">Your programs are written in Turbo C++ 3.0 style, so the examiner may ask why the code looks different from a modern textbook. Every point below is one sentence.</p>
+
+  <div class="tbl">
+  <table>
+    <tr><th>What you wrote</th><th>What it is</th><th>Modern equivalent</th></tr>
+    <tr><td><code>iostream.h</code></td><td>Old Borland header, used as <code>#include&lt;iostream.h&gt;</code>; names like <code>cout</code> are in the global namespace</td><td><code>#include&lt;iostream&gt;</code>, names inside <code>namespace std</code></td></tr>
+    <tr><td><code>conio.h</code></td><td>&ldquo;Console I/O&rdquo;, a Borland/DOS header. Not part of standard C++ at all</td><td>Nothing standard; use <code>cin.get()</code> or just run in a terminal</td></tr>
+    <tr><td><code>void main()</code></td><td>Accepted by Turbo C++</td><td><code>int main()</code>, which returns 0 to report success</td></tr>
+    <tr><td><code>clrscr()</code></td><td>Clears the text screen (from conio.h)</td><td>Not needed; the terminal handles the screen</td></tr>
+    <tr><td><code>getch()</code></td><td>Waits for one keypress without echoing it, so the output stays on screen</td><td><code>cin.get()</code></td></tr>
+    <tr><td><code>cout</code>, <code>endl</code></td><td>Console output; <code>endl</code> prints a newline and flushes</td><td><code>std::cout</code>, <code>std::endl</code></td></tr>
+  </table>
+  </div>
+
+  <div class="q"><div class="qh"><span class="n">Q</span><p class="t">Why did you not use <code>std::cout</code>?</p></div>
+  <div class="a"><p>Because our college lab uses Turbo C++ 3.0, which is older than the standard library and has no namespace <code>std</code> &mdash; <code>std::cout</code> would not compile there. Its headers are the pre-standard <code>iostream.h</code>, where <code>cout</code> is simply global. The same program on a modern compiler needs <code>#include&lt;iostream&gt;</code> and <code>std::</code>, which is a difference of dialect, not of logic.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">Q</span><p class="t">Why <code>void main()</code> instead of <code>int main()</code>?</p></div>
+  <div class="a"><p>Turbo C++ accepts <code>void main()</code>, and it is what our lab&rsquo;s examples use. Standard C++ requires <code>int main()</code>, which returns 0 to the operating system to say the program ended normally; a modern compiler rejects <code>void main</code> outright.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">Q</span><p class="t">What does <code>getch()</code> do, and why is it at the end of every program?</p></div>
+  <div class="a"><p>It reads one character from the keyboard without printing it, and waits until a key is pressed. In Turbo C++ the output window would otherwise close the moment the program ends, so <code>getch()</code> holds it on screen until you look at the result.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">Q</span><p class="t">Is <code>conio.h</code> standard C++?</p></div>
+  <div class="a"><p>No. It is a Borland extension for DOS consoles, and it is not in the C++ standard. That is why the programs are tied to Turbo C++: <code>clrscr()</code> and <code>getch()</code> come from it, and a standard compiler does not ship it.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">Q</span><p class="t">How big is an <code>int</code> in Turbo C++?</p></div>
+  <div class="a"><p>Two bytes, because Turbo C++ 3.0 is a 16-bit DOS compiler, so an <code>int</code> runs from &minus;32768 to 32767 and a <code>long</code> is four bytes. On a modern 64-bit compiler an <code>int</code> is four bytes, which is why a sum that overflows in the lab may not overflow at home.</p></div></div>
+
+  <div class="q"><div class="qh"><span class="n">Q</span><p class="t">Which compiler did you use, and how do you run a program in it?</p></div>
+  <div class="a"><p>Turbo C++ 3.0, the one installed in our lab. You type the program, press <b>Ctrl+F9</b> to compile and run, and <b>Alt+F5</b> to look at the output window again. Compile errors appear at the bottom with the line number.</p></div></div>
+
+  <div class="card">
+    <p><span class="lead-in">The same program in both dialects.</span> If he asks you to show the difference, this is the pair to write on the board:</p>
+<pre><b>Turbo C++ 3.0 (what you submitted)</b>
+#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+void main()
+{ clrscr(); cout&lt;&lt;"hello"; getch(); }
+
+<b>Modern standard C++</b>
+#include&lt;iostream&gt;
+int main()
+{ std::cout &lt;&lt; "hello" &lt;&lt; std::endl; return 0; }</pre>
+    <p>The logic is identical; only the headers, the namespace and the return type of <code>main</code> change.</p>
+  </div>
+</section>
+
+<section id="stuck">
+  <div class="secnum">Section 6</div>
+  <h2>If you don&rsquo;t know the answer</h2>
+  <p class="lede">A blank silence is what loses marks, not a wrong guess that you then reason about. Here is the routine.</p>
+
+  <div class="good">
+    <p><b>Buy three seconds, then reason out loud.</b> Say &ldquo;Let me think about how the compiler would see it&rdquo; &mdash; that is a real answer starting, not a stall. Then walk the rule you do know: same name, different parameters, and the compiler matches the arguments to the parameter list.</p>
+  </div>
+
+  <ol>
+    <li><b>Start from the definition.</b> Almost every question is a version of &ldquo;same name, different parameter list, compiler chooses&rdquo;. Say that sentence and then apply it to his example.</li>
+    <li><b>Walk the call, don&rsquo;t guess.</b> Write the types of the arguments, write the parameter lists, compare. Exact match, then promotion, then conversion. This gets you the right answer even on a snippet you have never seen.</li>
+    <li><b>Use the three words.</b> Number, type, order. If the answer is about why something is or is not an overload, one of those three words is the answer.</li>
+    <li><b>Say what you would check.</b> &ldquo;I would compile it to see the exact message&rdquo; is a correct, honest answer. Never invent an error message or a keyword.</li>
+    <li><b>Separate the two halves.</b> If you know the concept but not the syntax, say the concept and admit the syntax: &ldquo;I know it is rejected because the return type is not part of the signature; I would look up the exact message.&rdquo;</li>
+    <li><b>If he corrects you, take it.</b> &ldquo;Yes sir, that&rsquo;s right &mdash; so the call would be ambiguous because both are conversions.&rdquo; Restating it correctly shows you understood, and arguing does not.</li>
+    <li><b>Never say</b> &ldquo;I copied it&rdquo; or &ldquo;the computer did it&rdquo;. You wrote six programs and tested them; say that.</li>
+  </ol>
+
+  <h3>The last ten minutes</h3>
+  <div class="card tight">
+    <ul>
+      <li>Read the <b>60-second version</b> and the <b>five facts</b> again.</li>
+      <li>Say the three ways out loud: <b>number, type, order</b>.</li>
+      <li>Say why return type cannot count: <b>it is not written at the call site</b>.</li>
+      <li>Remember the pair: <b>overloading = compile time, overriding = run time</b>.</li>
+      <li>Remember: <b>ambiguous = compile error</b>, not a warning.</li>
+      <li>Know your own Program 2 line: <code>add(2.5, 4.5)</code> is ambiguous because <code>2.5</code> is a <code>double</code>.</li>
+      <li>Have the Turbo C++ answer ready: <b>the lab uses Turbo C++ 3.0, so no <code>std::</code></b>.</li>
+    </ul>
+  </div>
+
+  <h3>If he asks you to write a program on the spot</h3>
+  <div class="card tight">
+  <p>This is the smallest complete answer &mdash; same name, different parameters, both called:</p>
+<pre>#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+
+int  sum(int a, int b)      { return a + b; }
+float sum(float a, float b) { return a + b; }
+
+void main()
+{
+    clrscr();
+    cout &lt;&lt; sum(10, 20) &lt;&lt; endl;      <b>// int version   -> 30</b>
+    cout &lt;&lt; sum(2.5f, 4.5f) &lt;&lt; endl;  <b>// float version -> 7</b>
+    getch();
+}</pre>
+  </div>
+  <p>Then say the one line that explains it: &ldquo;Both functions are called <code>sum</code>; the compiler picks the version whose parameter types match the arguments.&rdquo;</p>
+</section>
+
+<footer>
+  <p>Built for Debashish Thakuria, Roll No. 3, HS 2nd Year Science &mdash; Computer Science practical viva, Project No. 6 (function overloading in C++).</p>
+  <p>Every snippet here was compiled and run to check the claim it makes: the working programs reproduce the outputs printed in the submitted report, and each ambiguity, redefinition and error message quoted above is the one the compiler actually produced.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var btn = document.getElementById('modeBtn');
+  var body = document.body;
+  btn.addEventListener('click', function(){
+    var on = body.classList.toggle('study');
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.textContent = on ? 'Show answers' : 'Hide answers';
+    if(!on){
+      Array.prototype.forEach.call(document.querySelectorAll('.q.open'), function(q){ q.classList.remove('open'); });
+    }
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.q .qh'), function(h){
+    h.addEventListener('click', function(){
+      if(!body.classList.contains('study')) return;
+      h.parentNode.classList.toggle('open');
+    });
+  });
+})();
+</script>
+</body>
+</html>
